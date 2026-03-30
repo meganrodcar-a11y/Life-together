@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morning Routine</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF6F0;
+    --warm-white: #FDF9F4;
+    --blush: #E8C4A0;
+    --rust: #C4714A;
+    --deep: #2C1F14;
+    --muted: #8A7060;
+    --soft: #F0E8DC;
+    --line: #E2D5C4;
+    --check-bg: #FFF8F0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--deep);
+    min-height: 100vh;
+    padding: 0 0 60px 0;
+  }
+
+  .hero {
+    background: var(--deep);
+    padding: 48px 32px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: -60px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(196,113,74,0.3) 0%, transparent 70%);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; right: -40px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,196,160,0.2) 0%, transparent 70%);
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--blush);
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 38px;
+    font-style: italic;
+    color: var(--warm-white);
+    line-height: 1.1;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 8px;
+  }
+
+  .hero-sub {
+    font-size: 13px;
+    color: var(--blush);
+    font-weight: 300;
+    letter-spacing: 0.5px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .progress-bar-wrap {
+    background: var(--soft);
+    border-bottom: 1px solid var(--line);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .progress-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .progress-track {
+    flex: 1;
+    height: 4px;
+    background: var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--rust), var(--blush));
+    border-radius: 2px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  .progress-count {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--rust);
+    white-space: nowrap;
+    min-width: 50px;
+    text-align: right;
+  }
+
+  .container {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .section {
+    margin-top: 36px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 4px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .section-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+
+  .section-icon.night { background: #2C1F14; }
+  .section-icon.dawn { background: #C4714A22; }
+  .section-icon.morning { background: #E8C4A033; }
+  .section-icon.prep { background: #8A706022; }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: var(--deep);
+  }
+
+  .section-time {
+    margin-left: auto;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .section-note {
+    font-size: 12px;
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 14px;
+    margin-top: 6px;
+    padding-left: 44px;
+  }
+
+  .checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 13px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.2s ease, opacity 0.2s ease;
+    background: transparent;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
+  .item:hover {
+    background: var(--soft);
+  }
+
+  .item.checked {
+    opacity: 0.45;
+  }
+
+  .item.checked .item-label {
+    text-decoration: line-through;
+    text-decoration-color: var(--muted);
+  }
+
+  .checkbox {
+    width: 20px;
+    height: 20px;
+    border: 1.5px solid var(--line);
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    background: white;
+  }
+
+  .item.checked .checkbox {
+    background: var(--rust);
+    border-color: var(--rust);
+  }
+
+  .checkbox-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: white;
+    opacity: 0;
+    transform: scale(0);
+    transition: all 0.2s ease;
+  }
+
+  .item.checked .checkbox-dot {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .item-content {
+    flex: 1;
+  }
+
+  .item-label {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--deep);
+    line-height: 1.4;
+    transition: color 0.2s ease;
+  }
+
+  .item-note {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 3px;
+    line-height: 1.4;
+    font-weight: 300;
+  }
+
+  .item-tag {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 20px;
+    background: var(--soft);
+    color: var(--muted);
+    border: 1px solid var(--line);
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .item-tag.key {
+    background: #C4714A15;
+    color: var(--rust);
+    border-color: #C4714A30;
+  }
+
+  .reset-wrap {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+
+  .reset-btn {
+    background: none;
+    border: 1.5px solid var(--line);
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 10px 24px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .reset-btn:hover {
+    border-color: var(--rust);
+    color: var(--rust);
+  }
+
+  .tip-box {
+    background: var(--deep);
+    color: var(--blush);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-top: 36px;
+    font-size: 13px;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  .tip-box strong {
+    color: var(--warm-white);
+    font-weight: 500;
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: 15px;
+    display: block;
+    margin-bottom: 6px;
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-eyebrow">Your Personal Routine</div>
+  <h1>Getting It Together,<br>One Morning at a Time</h1>
+  <div class="hero-sub">Tap each item to check it off · Realistic, not perfect · Leave by 6:15</div>
+</div>
+
+<div class="progress-bar-wrap">
+  <span class="progress-label">Progress</span>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <span class="progress-count" id="progressCount">0 / 0</span>
+</div>
+
+<div class="container">
+
+  <!-- NIGHT BEFORE -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon night">🌙</div>
+      <div class="section-title">The Night Before</div>
+      <div class="section-time">Evening</div>
+    </div>
+    <div class="section-note">Do these sometime before you fall asleep. Doesn't have to be at a specific time — just before bed.</div>
+    <div class="checklist" id="night">
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><div class="checkbox-dot"></div></div>
+        <div class="item-content">
+          <div class="item-label">Pick out tomorrow's full outfit</div>
+          <div class="item-note">Shirt, pants, shoes, socks, underthings — everything. Hang it or lay it out visibly. This single habit eliminates so much morning chaos.</div>
+        </div>
+        <span class="item-tag key">Key</span>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><div class="checkbox-dot"></div></div>
+        <div class="item-content">
+          <div class="item-label">Pack your bag completely</div>
+          <div class="item-note">Laptop, charger, wallet, keys, badge, headphones — anything you need. Put it by the door so you literally just grab it.</div>
+        </div>
+        <span class="item-tag key">Key</span>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><div class="checkbox-dot"></div></div>
+        <div class="item-content">
+          <div class="item-label">Check coffee machine is filled and set to 5:00 AM</div>
+          <div class="item-note">Water, grounds, timer set. Takes 30 seconds. Waking up to already-brewed coffee is genuinely life-changing.</div>
+        </div>
+        <span class="item-tag key">Key</span>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><div class="checkbox-dot"></div></div>
+        <div class="item-content">
+          <div class="item-label">Pull frozen oatmeal from freezer</div>
+          <div class="item-note">Leave it in the fridge to thaw a little, or just leave it on the counter if you'll microwave it. One less decision at 5 AM.</div>
+        </div>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><div class="checkbox-dot"></div></div>
+        <div class="item-content">
+          <div class="item-label">Open journal to a fresh page, pen clipped in</div>
+          <div class="item-note">Leave it on the kitchen table. You want zero friction between waking up and using it.</div>
+        </div>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><div class="checkbox-dot"></div></div>
+        <div class="item-content">
+          <div class="item-label">Check tomorrow's weather</div>
+          <div class="item-note">So you're not second-guessing your outfit or scrambling for an umbrella at 6 AM.</div>
+        </div>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><div class="checkbox-dot"></div></div>
+        <div class="item-content">
+          <div class="item-label">Put phone across the room before sleep</div>
+          <div class="item-note">Alarm already set. This is the only alarm-related task — the rest takes care of itself.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WAKE UP -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon dawn">🌅</div>
+      <div class="section-title">First Thing Up</div>
+      <div class="section-time">5:00 – 5:15</div>
+    </div>
+    <div class="section-note">Your brain is still booting. Keep it simple — no decisions, no phone, just get vertical.</div>
+    <div class="checklist" id="wake">
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><div class="checkbox-dot"></div></div>
+        <div class="item-content">
+          <div class="item-label">Get up and go straight to the shower</div>
+          <div class="item-note">Don't sit on the bed. Don't check your phone. Shower first — it'll wake you up faster than anything.</div>
+        </div>
+        <span class="item-tag key">Key</span>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><div class="checkbox-dot"></div></div>
+        <div class="item-content">
+          <div class="item-label">Shower</div>
+          <div class="item-note">15–20 minutes. This is your wake-up mechanism. Let the water do the work.</div>
+        </div>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><div class="checkbox-dot"></div></div>
+        <div class="item-content">
+          <div class="item-label">Skincare / face routine</div>
+          <div class="item-note">Same order every time so you don't have to think about it.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIET MORNING -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon morning">☀️</div>
+      <div class="section-title">Coffee & Journal</div>
+      <div class="section-time">5:20 – 5:40</div>
+    </div>
+    <div class="section-note">Post-shower you should actually feel human. No phone still — this is your quiet time.</div>
+    <div class="checklist" id="quiet">
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><div class="checkbox-dot"></div></div>
+        <div class="item-content">
+          <div class="item-label">Pour your coffee — it's already brewed ☕</div>
+          <div class="item-note">Straight from the machine. This is your reward for being upright.</div>
+        </div>
+        <span class="item-tag key">Key</span>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><div class="checkbox-dot"></div></div>
+        <div class="item-content">
+          <div class="item-label">Drink a glass of water too</div>
+          <div class="item-note">You've been dehydrated for hours. Water + coffee is a better combo than coffee alone for clearing the fog.</div>
+        </div>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><div class="checkbox-dot"></div></div>
+        <div class="item-content">
+          <div class="item-label">Heat up oatmeal if you're hungry — skip it if not</div>
+          <div class="item-note">No pressure. Eat it now, take it with you, or skip it entirely. You know your body.</div>
+        </div>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><div class="checkbox-dot"></div></div>
+        <div class="item-content">
+          <div class="item-label">Journal — 15 minutes, no phone</div>
+          <div class="item-note">Sit with your coffee and write. On rough mornings, 3 sentences is enough. Try: how do I feel, what do I need today, one small thing to look forward to.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GET READY -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon prep">✨</div>
+      <div class="section-title">Finish Up & Go</div>
+      <div class="section-time">5:40 – 6:10</div>
+    </div>
+    <div class="section-note">Clothes are laid out, bag is packed — this block is just pure execution. Almost there.</div>
+    <div class="checklist" id="ready">
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><div class="checkbox-dot"></div></div>
+        <div class="item-content">
+          <div class="item-label">Hair</div>
+          <div class="item-note">Dry, style, whatever your routine needs. You know how long this takes — budget it honestly.</div>
+        </div>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><div class="checkbox-dot"></div></div>
+        <div class="item-content">
+          <div class="item-label">Get dressed in pre-laid outfit</div>
+          <div class="item-note">Already picked the night before. Zero decisions. Just put it on.</div>
+        </div>
+        <span class="item-tag key">Key</span>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><div class="checkbox-dot"></div></div>
+        <div class="item-content">
+          <div class="item-label">Make-up / finishing touches</div>
+          <div class="item-note">Keep a consistent routine order so you're on autopilot. No decisions = faster.</div>
+        </div>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><div class="checkbox-dot"></div></div>
+        <div class="item-content">
+          <div class="item-label">Grab packed bag from the door</div>
+          <div class="item-note">Already packed. Don't rummage. Trust past-you — she did the work so present-you doesn't have to.</div>
+        </div>
+        <span class="item-tag key">Key</span>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><div class="checkbox-dot"></div></div>
+        <div class="item-content">
+          <div class="item-label">Pat-down check: keys, wallet/purse, phone, badge</div>
+          <div class="item-note">10 seconds at the door. Saves you the panic of being halfway to work.</div>
+        </div>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><div class="checkbox-dot"></div></div>
+        <div class="item-content">
+          <div class="item-label">Out the door 🚪✨</div>
+          <div class="item-note">Target: 6:10–6:15. You did it. Look at you go.</div>
+        </div>
+        <span class="item-tag key">Key</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>A note on sleep inertia</strong>
+    The grogginess you feel isn't a character flaw — it's neurological. The system above is designed to give your brain a 15–25 minute buffer before you need to do anything that requires real thought. The no-phone rule during the quiet block is especially important: low stimulation lets your brain transition naturally. Be patient with yourself in week one. It gets easier.
+  </div>
+
+  <div class="reset-wrap">
+    <button class="reset-btn" onclick="resetAll()">Reset checklist</button>
+  </div>
+
+</div>
+
+<script>
+  function toggle(item) {
+    item.classList.toggle('checked');
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const all = document.querySelectorAll('.item');
+    const checked = document.querySelectorAll('.item.checked');
+    const pct = all.length ? (checked.length / all.length) * 100 : 0;
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressCount').textContent = checked.length + ' / ' + all.length;
+  }
+
+  function resetAll() {
+    document.querySelectorAll('.item.checked').forEach(i => i.classList.remove('checked'));
+    updateProgress();
+  }
+
+  updateProgress();
+</script>
+</body>
+</html>
